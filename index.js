@@ -10,11 +10,24 @@ const io = new Server(server, {
 });
 
 io.on('connection', (socket) => {
-    console.log('User connected:', socket.id);
+    console.log('User connected with socket id:', socket.id);
+
+    const { username } = socket.handshake.auth;
+
+    console.log("User connected:", username);
+
+    socket.username = username; // store on socket for later use
 
     socket.on('send_message', (message) => {
-        console.log('Message received:', message);
-        io.emit('receive_message', message);
+        const payload = {
+            text: message.text,
+            username: socket.username,
+            socketId: socket.id
+        };
+
+        console.log('Message received:', payload);
+
+        io.emit('receive_message', payload);
     });
 
     socket.on('disconnect', () => {
