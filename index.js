@@ -9,6 +9,22 @@ const io = new Server(server, {
     cors: { origin: '*' }
 });
 
+const REQUIRED_PASSSWORD = 'supersecret';
+
+io.use((socket, next) => {
+    const { username, password } = socket.handshake.auth;
+
+    if (password !== REQUIRED_PASSSWORD) {
+        return next(new Error('Invalid password'));
+    }
+
+    if (!username) {
+        return next(new Error('Username is required'));
+    }
+
+    next();
+})
+
 io.on('connection', (socket) => {
     console.log('User connected with socket id:', socket.id);
 
