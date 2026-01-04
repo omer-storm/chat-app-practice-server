@@ -46,6 +46,27 @@ io.on('connection', (socket) => {
         io.emit('receive_message', payload);
     });
 
+    socket.on('typing_start', () => {
+        console.log(`typing_start received from: ${socket.username} (${socket.id})`);
+
+        socket.broadcast.emit('user_typing', {
+            username: socket.username
+        });
+
+        console.log(`user_typing broadcasted for: ${socket.username}`);
+    });
+
+    socket.on('typing_stop', () => {
+        console.log(`typing_stop received from: ${socket.username} (${socket.id})`);
+
+        socket.broadcast.emit('user_stop_typing', {
+            username: socket.username
+        });
+
+        console.log(`user_stop_typing broadcasted for: ${socket.username}`);
+    });
+
+
     socket.on('disconnect', () => {
         console.log('User disconnected:', socket.id);
     });
