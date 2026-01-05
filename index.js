@@ -50,7 +50,8 @@ io.on('connection', (socket) => {
         console.log(`typing_start received from: ${socket.username} (${socket.id})`);
 
         socket.broadcast.emit('user_typing', {
-            username: socket.username
+            username: socket.username,
+            socketId: socket.id,
         });
 
         console.log(`user_typing broadcasted for: ${socket.username}`);
@@ -60,7 +61,8 @@ io.on('connection', (socket) => {
         console.log(`typing_stop received from: ${socket.username} (${socket.id})`);
 
         socket.broadcast.emit('user_stop_typing', {
-            username: socket.username
+            username: socket.username,
+            socketId: socket.id,
         });
 
         console.log(`user_stop_typing broadcasted for: ${socket.username}`);
